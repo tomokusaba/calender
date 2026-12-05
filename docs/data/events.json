@@ -1,61 +1,16 @@
 {
-  "generatedAt": "2026-12-05T02:57:24.283Z",
+  "generatedAt": "2026-12-05T03:00:51.456Z",
   "window": {
     "start": "2026-12-05",
     "end": "2027-03-05"
   },
   "events": [
     {
-      "title": "フロントエンドカンファレンス東京？？",
-      "start": "2026-12-05T09:00:00.000+09:00",
-      "end": "2026-12-06T09:00:00.000+09:00",
-      "allDay": true,
-      "location": "",
-      "calendarName": "くさば",
-      "eventUrl": ""
-    },
-    {
-      "title": "PyCon mini Tokyo打ち合わせ",
-      "start": "2026-12-07T19:00:00.000+09:00",
-      "end": "2026-12-07T20:00:00.000+09:00",
-      "allDay": false,
-      "location": "",
-      "calendarName": "くさば",
-      "eventUrl": ""
-    },
-    {
-      "title": "PyCon mini Shizuoka 2027 mtg/作業会 2026.12.09",
-      "start": "2026-12-09T20:00:00.000+09:00",
-      "end": "2026-12-09T21:00:00.000+09:00",
-      "allDay": false,
-      "location": "(オンライン)",
-      "calendarName": "くさば",
-      "eventUrl": ""
-    },
-    {
-      "title": "PyCon mini Tokyo VIPパーティー",
-      "start": "2026-12-11T19:00:00.000+09:00",
-      "end": "2026-12-11T21:00:00.000+09:00",
-      "allDay": false,
-      "location": "",
-      "calendarName": "くさば",
-      "eventUrl": ""
-    },
-    {
       "title": "PyCon mini Tokyo with PythonAsia conference",
       "start": "2026-12-12T08:00:00.000+09:00",
       "end": "2026-12-12T19:30:00.000+09:00",
       "allDay": false,
       "location": "東京都渋谷区道玄坂1-2-3 (渋谷フクラス 16階) (GMOインターネットグループ グループ第二本社 GMO Yours・フクラス)",
-      "calendarName": "くさば",
-      "eventUrl": ""
-    },
-    {
-      "title": "PyCon JP 2027 主催メンバー相談会 #2",
-      "start": "2026-12-16T22:00:00.000+09:00",
-      "end": "2026-12-16T23:00:00.000+09:00",
-      "allDay": false,
-      "location": "オンライン (オンライン)",
       "calendarName": "くさば",
       "eventUrl": ""
     },
@@ -87,47 +42,11 @@
       "eventUrl": ""
     },
     {
-      "title": "BuriKaigi？？",
-      "start": "2027-01-08T09:00:00.000+09:00",
-      "end": "2027-01-10T09:00:00.000+09:00",
-      "allDay": true,
-      "location": "",
-      "calendarName": "くさば",
-      "eventUrl": ""
-    },
-    {
       "title": "BuriKaigi",
       "start": "2027-01-09T09:00:00.000+09:00",
       "end": "2027-01-09T18:15:00.000+09:00",
       "allDay": false,
       "location": "",
-      "calendarName": "くさば",
-      "eventUrl": ""
-    },
-    {
-      "title": "PyCon JP 2027 主催メンバー相談会 #3",
-      "start": "2027-01-13T22:00:00.000+09:00",
-      "end": "2027-01-13T23:00:00.000+09:00",
-      "allDay": false,
-      "location": "オンライン (オンライン)",
-      "calendarName": "くさば",
-      "eventUrl": ""
-    },
-    {
-      "title": "PHPカンファレンス関西？？",
-      "start": "2027-01-16T09:00:00.000+09:00",
-      "end": "2027-01-17T09:00:00.000+09:00",
-      "allDay": true,
-      "location": "",
-      "calendarName": "くさば",
-      "eventUrl": ""
-    },
-    {
-      "title": "PyCon JP 2027 主催メンバー相談会 #4",
-      "start": "2027-02-10T22:00:00.000+09:00",
-      "end": "2027-02-10T23:00:00.000+09:00",
-      "allDay": false,
-      "location": "オンライン (オンライン)",
       "calendarName": "くさば",
       "eventUrl": ""
     }
