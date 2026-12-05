@@ -1,10 +1,91 @@
 {
-  "generatedAt": "2026-12-05T03:00:51.456Z",
+  "generatedAt": "2026-12-05T03:03:43.258Z",
   "window": {
     "start": "2026-12-05",
     "end": "2027-03-05"
   },
   "events": [
+    {
+      "title": ".NETラボ勉強会",
+      "start": "2026-10-24T09:00:00.000+09:00",
+      "end": "2026-10-25T09:00:00.000+09:00",
+      "allDay": true,
+      "location": "",
+      "calendarName": "くさば",
+      "eventUrl": ""
+    },
+    {
+      "title": ".NETラボ 勉強会 2026年10月",
+      "start": "2026-10-24T13:00:00.000+09:00",
+      "end": "2026-10-24T18:30:00.000+09:00",
+      "allDay": false,
+      "location": "東京都港区虎ノ門1-17-1 虎ノ門ヒルズビジネスタワー29F (KDDIアイレット株式会社)",
+      "calendarName": "くさば",
+      "eventUrl": ""
+    },
+    {
+      "title": "JAWS-UG浜松・静岡 × JAZUG Shizuoka クラウド勉強会 202611",
+      "start": "2026-11-07T13:00:00.000+09:00",
+      "end": "2026-11-07T17:30:00.000+09:00",
+      "allDay": false,
+      "location": "静岡県浜松市中区板屋町102-15 B1 (SOU)",
+      "calendarName": "くさば",
+      "eventUrl": ""
+    },
+    {
+      "title": "車椅子着付け｜A11y Tokyo Meetup 2026年11月",
+      "start": "2026-11-16T19:30:00.000+09:00",
+      "end": "2026-11-16T21:00:00.000+09:00",
+      "allDay": false,
+      "location": "千代田区紀尾井町1-3 ガーデンテラス紀尾井町17階 (LODGE（LINEヤフー株式会社 紀尾井町オフィス）)",
+      "calendarName": "くさば",
+      "eventUrl": ""
+    },
+    {
+      "title": "アクセシビリティカンファレンス福岡当日",
+      "start": "2026-11-21T09:00:00.000+09:00",
+      "end": "2026-11-21T12:00:00.000+09:00",
+      "allDay": false,
+      "location": "",
+      "calendarName": "くさば",
+      "eventUrl": ""
+    },
+    {
+      "title": "アクセシビリティカンファレンス福岡2026",
+      "start": "2026-11-21T12:15:00.000+09:00",
+      "end": "2026-11-21T19:30:00.000+09:00",
+      "allDay": false,
+      "location": "福岡市中央区天神1-11-1 ONE FUKUOKA BLDG.6F (ONE FUKUOKA CONFERENCE HALL)",
+      "calendarName": "くさば",
+      "eventUrl": ""
+    },
+    {
+      "title": ".NETラボ勉強会大阪",
+      "start": "2026-11-28T09:00:00.000+09:00",
+      "end": "2026-11-29T09:00:00.000+09:00",
+      "allDay": true,
+      "location": "",
+      "calendarName": "くさば",
+      "eventUrl": ""
+    },
+    {
+      "title": "【大阪出張編】.NETラボ 勉強会 2026年11月",
+      "start": "2026-11-28T13:00:00.000+09:00",
+      "end": "2026-11-28T18:30:00.000+09:00",
+      "allDay": false,
+      "location": "大阪府大阪市中央区淡路町2-2-14 Daiwa北浜ビル 11F (FutureOne大阪支店)",
+      "calendarName": "くさば",
+      "eventUrl": ""
+    },
+    {
+      "title": ".NETラボ2026年11月懇親会",
+      "start": "2026-11-28T19:00:00.000+09:00",
+      "end": "2026-11-28T21:00:00.000+09:00",
+      "allDay": false,
+      "location": "",
+      "calendarName": "くさば",
+      "eventUrl": ""
+    },
     {
       "title": "PyCon mini Tokyo with PythonAsia conference",
       "start": "2026-12-12T08:00:00.000+09:00",
