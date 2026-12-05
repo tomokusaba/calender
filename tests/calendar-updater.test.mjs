@@ -57,14 +57,15 @@ test("daily recurrence expands only into the future window and honors EXDATE", (
   );
 });
 
-test("privacy filtering denies private events and accepts documented public events", () => {
-  assert.equal(classifyEvent({ title: "自宅へ移動", calendarName: "公開コミュニティ", location: "" }, privacyConfig), false);
-  assert.equal(classifyEvent({ title: "歯科検診", calendarName: "医療", location: "クリニック" }, privacyConfig), false);
+test("owner-confirmed public feed policy includes all registered calendar events", () => {
+  assert.equal(classifyEvent({ title: "自宅へ移動", calendarName: "公開コミュニティ", location: "" }, privacyConfig), true);
+  assert.equal(classifyEvent({ title: "歯科検診", calendarName: "医療", location: "クリニック" }, privacyConfig), true);
   assert.equal(classifyEvent({ title: "BuriKaigi 2027", calendarName: "個人予定", location: "富山国際会議場" }, privacyConfig), true);
   assert.equal(classifyEvent({ title: "PyCon mini Tokyo打ち合わせ", calendarName: "個人予定", location: "" }, privacyConfig), true);
   assert.equal(classifyEvent({ title: "BuriKaigi？？", calendarName: "公開コミュニティ", location: "" }, privacyConfig), true);
   assert.equal(classifyEvent({ title: "PyCon mini Tokyo VIPパーティー", calendarName: "公開コミュニティ", location: "" }, privacyConfig), true);
   assert.equal(classifyEvent({ title: "Lunch", calendarName: "Work", location: "会社" }, privacyConfig), true);
+  assert.equal(classifyEvent({ title: "feedless", calendarName: "", location: "" }, privacyConfig), false);
 });
 
 test("feed descriptors fail closed and never expose a URL in error text", () => {

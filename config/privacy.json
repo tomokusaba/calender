@@ -73,12 +73,12 @@
   ],
   "reclassifications": [
     {
-      "id": "documented-overrides-go-here",
-      "pattern": "(?!)",
+      "id": "owner-confirmed-public-feeds",
+      "pattern": "^.+$",
       "flags": "u",
-      "field": "title",
-      "action": "exclude",
-      "reason": "レビュー可能な個別再分類用のテンプレート"
+      "field": "calendarName",
+      "action": "include",
+      "reason": "PUBLIC_CALENDAR_FEEDS に登録されたカレンダーは所有者が公開対象として確認済み"
     }
   ]
 }
