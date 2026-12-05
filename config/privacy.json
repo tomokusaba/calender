@@ -24,10 +24,17 @@
     },
     {
       "id": "private-business",
-      "pattern": "(社内|内部|機密|非公開|private|internal|1on1|one.?on.?one|採用面談|顧客定例|案件)",
+      "pattern": "(社内|内部|機密|非公開|private|internal|1on1|one.?on.?one|採用面談|顧客定例|案件|打ち合わせ|相談会|主催メンバー|\\bmtg\\b|作業会|運営会議|スタッフ|関係者|招待制)",
       "flags": "iu",
       "fields": ["title", "calendarName"],
-      "reason": "非公開の業務予定を公開しない"
+      "reason": "非公開の業務予定・主催者向け内部会議を公開しない"
+    },
+    {
+      "id": "unconfirmed-or-limited",
+      "pattern": "(\\?\\?|？？|TBD|未確定|仮予定|\\bVIP\\b|限定イベント)",
+      "flags": "iu",
+      "fields": ["title"],
+      "reason": "未確定または限定参加の予定を公開しない"
     },
     {
       "id": "home-address",
