@@ -131,6 +131,30 @@ test("sync keeps archives, strips unapproved fields, and exposes only allowed ev
   assert.doesNotMatch(JSON.stringify(dataset), /DESCRIPTION|ATTENDEE|meet\.google/);
 });
 
+test("events from October onward are backfilled while the public future window stays three months", async () => {
+  const source = [
+    "BEGIN:VCALENDAR",
+    "BEGIN:VEVENT",
+    "UID:past",
+    "DTSTART;TZID=Asia/Tokyo:20261018T130000",
+    "DTEND;TZID=Asia/Tokyo:20261018T180000",
+    "SUMMARY:BuriKaigi preparation open event",
+    "URL:https://example.com/past-event",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+  const dataset = await buildPublicDataset({
+    anchor,
+    descriptors: [{ name: "公開コミュニティ", url: "https://feed.example.test/calendar" }],
+    existingDataset: { events: [], generatedAt: anchor.toISOString(), window: {} },
+    fetchImpl: async () => ({ ok: true, text: async () => source }),
+    privacyConfig,
+  });
+  assert.equal(dataset.events[0].title, "BuriKaigi preparation open event");
+  assert.equal(dataset.window.start, "2026-12-05");
+  assert.equal(dataset.window.end, "2027-03-05");
+});
+
 test("meeting and raw feed URLs are never promoted to public event links", async () => {
   const source = [
     "BEGIN:VCALENDAR",

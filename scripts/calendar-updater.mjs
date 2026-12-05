@@ -9,6 +9,7 @@ const ALLOWED_EVENT_KEYS = [
     "calendarName",
     "eventUrl",
 ];
+const DEFAULT_ARCHIVE_START = "2026-10-01T00:00:00+09:00";
 const JST_OFFSET = 9 * 60 * 60 * 1000;
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -483,6 +484,7 @@ export function parseFeedDescriptors(raw) {
 
 export async function buildPublicDataset({
     anchor = new Date(),
+    archiveStart = new Date(DEFAULT_ARCHIVE_START),
     descriptors,
     existingDataset,
     fetchImpl = fetch,
@@ -494,6 +496,8 @@ export async function buildPublicDataset({
         Date.UTC(shiftedAnchor.getUTCFullYear(), shiftedAnchor.getUTCMonth(), shiftedAnchor.getUTCDate()) - JST_OFFSET,
     );
     const windowEnd = addMonthsJst(windowStart, 3);
+    assert(!Number.isNaN(archiveStart.getTime()), "PUBLIC_ARCHIVE_START の日時が不正です。");
+    assert(archiveStart <= windowStart, "PUBLIC_ARCHIVE_START は公開予定の開始日以前にしてください。");
     const incoming = [];
     for (const descriptor of descriptors) {
         let response;
@@ -517,7 +521,7 @@ export async function buildPublicDataset({
             source.includes("BEGIN:VCALENDAR"),
             `フィード「${descriptor.name}」は iCalendar ではありません。Google カレンダーの「予定の統合」で「iCal形式の非公開URL」または「iCal形式の公開URL」を選び、末尾が .ics のURLを設定してください。`,
         );
-        for (const event of parseIcalendar(source, descriptor.name, windowStart, windowEnd)) {
+        for (const event of parseIcalendar(source, descriptor.name, archiveStart, windowEnd)) {
             if (!classifyEvent(event, privacyConfig)) continue;
             const publicEvent = toPublicEvent(event);
             if (publicEvent) incoming.push(publicEvent);
@@ -546,6 +550,7 @@ export async function buildPublicDataset({
 }
 
 export async function runSync({
+    archiveStart = new Date(process.env.PUBLIC_ARCHIVE_START ?? DEFAULT_ARCHIVE_START),
     dataPath,
     privacyPath,
     now = new Date(),
@@ -559,6 +564,7 @@ export async function runSync({
     ]);
     const dataset = await buildPublicDataset({
         anchor: now,
+        archiveStart,
         descriptors,
         existingDataset: JSON.parse(existingSource),
         fetchImpl,
