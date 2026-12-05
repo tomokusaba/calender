@@ -1,6 +1,6 @@
 :root {
   --ink: #17211b;
-  --muted: #667068;
+  --muted: #4f5a52;
   --paper: #f4f0e8;
   --surface: #fffdf8;
   --line: #d9ded6;
@@ -159,6 +159,7 @@ main { overflow: hidden; }
   outline: 0;
   background: var(--surface);
 }
+.filter-panel input::placeholder { color: var(--muted); opacity: 1; }
 .filter-panel input:focus, .filter-panel select:focus, button:focus-visible, a:focus-visible { outline: 3px solid rgba(22, 76, 56, .25); outline-offset: 2px; }
 .toggle-field { display: flex; align-items: center; gap: 9px; min-height: 42px; color: var(--muted); font-size: .78rem; white-space: nowrap; cursor: pointer; }
 .toggle-field input { position: absolute; opacity: 0; }
@@ -178,11 +179,11 @@ main { overflow: hidden; }
 .month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .weekday { padding: 10px 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); background: #faf8f2; text-align: center; font-size: .66rem; font-weight: 800; letter-spacing: .08em; }
 .calendar-day { min-height: 115px; padding: 9px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.calendar-day.is-outside { background: #f6f3eb; color: #abb0ab; }
+.calendar-day.is-outside { background: #f6f3eb; color: #59635c; }
 .calendar-day.is-today .day-number { width: 25px; height: 25px; margin: -4px 0 4px -4px; display: grid; place-items: center; border-radius: 50%; background: var(--forest); color: white; }
 .day-number { display: block; margin-bottom: 6px; font-size: .72rem; }
-.mini-event { width: 100%; display: block; border: 0; border-left: 3px solid var(--coral); border-radius: 3px; margin: 4px 0; padding: 5px 6px; overflow: hidden; background: rgba(236,118,95,.1); color: var(--ink); text-align: left; text-overflow: ellipsis; white-space: nowrap; font-size: .65rem; line-height: 1.25; text-decoration: none; cursor: pointer; }
-.mini-event.all-day { border-left-color: var(--forest); background: var(--forest-light); }
+.mini-event { width: 100%; display: block; border: 0; margin: 4px 0; padding: 5px 6px; overflow: hidden; background: rgba(236,118,95,.1); color: var(--ink); text-align: left; text-overflow: ellipsis; white-space: nowrap; font-size: .65rem; line-height: 1.25; text-decoration: none; cursor: pointer; }
+.mini-event.all-day { background: var(--forest-light); }
 .mini-event span { display: block; color: var(--muted); font-size: .58rem; }
 
 .event-list { display: grid; gap: 10px; }
