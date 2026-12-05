@@ -513,7 +513,10 @@ export async function buildPublicDataset({
         } catch {
             throw new Error(`フィード「${descriptor.name}」の読み込みに失敗しました。`);
         }
-        assert(source.includes("BEGIN:VCALENDAR"), `フィード「${descriptor.name}」は iCalendar ではありません。`);
+        assert(
+            source.includes("BEGIN:VCALENDAR"),
+            `フィード「${descriptor.name}」は iCalendar ではありません。Google カレンダーの「予定の統合」で「iCal形式の非公開URL」または「iCal形式の公開URL」を選び、末尾が .ics のURLを設定してください。`,
+        );
         for (const event of parseIcalendar(source, descriptor.name, windowStart, windowEnd)) {
             if (!classifyEvent(event, privacyConfig)) continue;
             const publicEvent = toPublicEvent(event);

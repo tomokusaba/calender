@@ -151,3 +151,16 @@ test("meeting and raw feed URLs are never promoted to public event links", async
   assert.equal(dataset.events[0].location, "");
   assert.equal(dataset.events[0].eventUrl, "");
 });
+
+test("HTML calendar pages are rejected with actionable iCalendar guidance", async () => {
+  await assert.rejects(
+    buildPublicDataset({
+      anchor,
+      descriptors: [{ name: "くさば", url: "https://feed.example.test/calendar" }],
+      existingDataset: { events: [], generatedAt: anchor.toISOString(), window: {} },
+      fetchImpl: async () => ({ ok: true, text: async () => "<!doctype html><html>calendar</html>" }),
+      privacyConfig,
+    }),
+    /iCal形式の非公開URL.*\.ics/,
+  );
+});

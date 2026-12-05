@@ -39,10 +39,11 @@ Google カレンダーから公開可能な予定だけを抽出し、GitHub Pag
 
 ## Google カレンダーの接続
 
-1. Google カレンダーの「設定と共有」で対象カレンダーを開きます。
-2. 「予定の詳細」へアクセスできる公開 iCal URLを用意します。**iCal の秘密アドレスはリポジトリへ保存しないでください。**
-3. GitHub の **Settings → Secrets and variables → Actions → New repository secret** で `PUBLIC_CALENDAR_FEEDS` を作成します。
-4. 値を `{name,url}` の配列として JSON で保存します。
+1. Google カレンダーで **設定 → 対象カレンダー → カレンダーの統合** を開きます。
+2. **iCal形式の非公開URL（秘密のアドレス）**、または公開用途なら **iCal形式の公開URL** をコピーします。URLの末尾は `/basic.ics` です。カレンダー画面のURL、`?cid=...` の共有URL、埋め込みURLは使えません。
+3. そのiCal URLは **Repository secrets** にだけ保存し、リポジトリのファイルへ書きません。
+4. GitHub の **Settings → Secrets and variables → Actions → New repository secret** で `PUBLIC_CALENDAR_FEEDS` を作成します。既にある場合はそのsecretを更新します。
+5. 値を `{name,url}` の配列として JSON で保存します。
 
 ```json
 [
