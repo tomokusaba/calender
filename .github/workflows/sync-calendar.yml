@@ -1,0 +1,41 @@
+name: Sync public calendar
+
+on:
+  schedule:
+    - cron: "15 15 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: public-calendar-sync
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate updater tests
+        run: npm test
+      - name: Sync public calendar data
+        env:
+          PUBLIC_CALENDAR_FEEDS: ${{ secrets.PUBLIC_CALENDAR_FEEDS }}
+        run: npm run sync
+      - name: Commit changed public data
+        run: |
+          if git diff --quiet -- docs/data/events.json; then
+            echo "No public calendar data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/events.json
+          git commit -m "chore: sync public calendar"
+          git push

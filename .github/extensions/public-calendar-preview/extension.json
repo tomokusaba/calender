@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/copilot-extension.json",
+  "schemaVersion": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "public-calendar-preview",
+      "displayName": "公開カレンダー",
+      "description": "コミット済みの安全な公開予定データだけからサイトをプレビューします。",
+      "actions": [
+        {
+          "name": "list_event_counts",
+          "description": "公開データ内の総件数、未来枠、アーカイブ件数を返します。",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "refresh_preview",
+          "description": "公開データを再検証し、キャッシュを無効化してプレビューを再描画します。",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  ]
+}

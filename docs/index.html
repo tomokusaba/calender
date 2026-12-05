@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="公開できる予定だけを集めた、Tomokusabaの公開カレンダー。">
+  <meta name="color-scheme" content="light">
+  <title>Tomokusaba 公開予定</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#schedule">予定へスキップ</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="公開予定ホーム">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>
+        <strong>Tomokusaba</strong>
+        <small>Public Schedule</small>
+      </span>
+    </a>
+    <div class="timezone" aria-label="表示タイムゾーン">
+      <span class="status-dot"></span>
+      日本標準時 · JST
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">いつでも、何を公開するかは自分で。</p>
+        <h1 id="page-title">公開予定<span>カレンダー</span></h1>
+        <p>コミュニティイベント、公開カンファレンス、祝日など。<br>安心して共有できる予定だけを、3か月先まで。</p>
+        <div class="hero-stats" aria-label="公開範囲">
+          <div><strong id="event-count">—</strong><span>公開予定</span></div>
+          <div><strong>90日</strong><span>表示範囲</span></div>
+          <div><strong>JST</strong><span>タイムゾーン</span></div>
+        </div>
+      </div>
+      <aside class="next-card" aria-labelledby="next-heading">
+        <div class="next-label"><span aria-hidden="true">↗</span><span id="next-heading">次の予定</span></div>
+        <div id="next-event" aria-live="polite">
+          <p class="skeleton">公開予定を読み込んでいます…</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="schedule-shell" id="schedule" aria-labelledby="schedule-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Schedule</p>
+          <h2 id="schedule-heading">予定を見る</h2>
+        </div>
+        <p class="range-note" id="range-note">未来3か月の公開予定</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="view-tabs" aria-label="予定表示">
+          <button class="view-tab is-active" type="button" data-view="upcoming" aria-pressed="true">これから</button>
+          <button class="view-tab" type="button" data-view="archive" aria-pressed="false">アーカイブ</button>
+        </div>
+        <div class="layout-tabs" aria-label="レイアウト">
+          <button class="layout-tab is-active" type="button" data-layout="month" aria-pressed="true">
+            <span aria-hidden="true">▦</span> 月
+          </button>
+          <button class="layout-tab" type="button" data-layout="list" aria-pressed="false">
+            <span aria-hidden="true">☷</span> 一覧
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <label class="search-field">
+          <span>予定を探す</span>
+          <input id="search" type="search" placeholder="タイトル・場所で検索" autocomplete="off">
+        </label>
+        <label>
+          <span>カレンダー</span>
+          <select id="calendar-filter"><option value="">すべてのカレンダー</option></select>
+        </label>
+        <label class="toggle-field">
+          <input id="deduplicate" type="checkbox" checked>
+          <span class="toggle" aria-hidden="true"></span>
+          <span>重複をまとめる</span>
+        </label>
+        <button class="clear-button" id="clear-filters" type="button">条件をクリア</button>
+      </div>
+
+      <div id="event-status" class="event-status" role="status" aria-live="polite"></div>
+      <div id="calendar-view" class="calendar-view"></div>
+      <div id="error-state" class="empty-state" hidden>
+        <span aria-hidden="true">!</span>
+        <h3>予定を読み込めませんでした</h3>
+        <p>公開データの更新を待つか、しばらくしてから再読み込みしてください。</p>
+        <button class="primary-button" type="button" id="retry-button">もう一度試す</button>
+      </div>
+    </section>
+
+    <section class="privacy-note" aria-labelledby="privacy-heading">
+      <div>
+        <p class="eyebrow">Privacy by default</p>
+        <h2 id="privacy-heading">ここに表示される情報は、必要最小限。</h2>
+      </div>
+      <p>タイトル・日時・場所・イベントリンクだけを公開します。説明文、参加者、添付、会議URL、元のカレンダーURLは含みません。</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Tomokusaba · GitHub Pages</p>
+    <p id="updated-at">更新中</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

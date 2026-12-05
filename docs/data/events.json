@@ -1,0 +1,144 @@
+{
+  "generatedAt": "2026-12-05T02:00:00.000Z",
+  "window": {
+    "start": "2026-12-05",
+    "end": "2027-03-05"
+  },
+  "events": [
+    {
+      "title": "Open Source Conference 2026 Okinawa",
+      "start": "2026-12-05T09:00:00.000+09:00",
+      "end": "2026-12-05T18:00:00.000+09:00",
+      "allDay": false,
+      "location": "沖縄県市町村自治会館",
+      "calendarName": "公開コミュニティ",
+      "eventUrl": "https://www.ospn.jp/"
+    },
+    {
+      "title": "DevFest 2026 in Tokushima",
+      "start": "2026-12-06T10:00:00.000+09:00",
+      "end": "2026-12-06T17:00:00.000+09:00",
+      "allDay": false,
+      "location": "徳島県鳴門市",
+      "calendarName": "公開コミュニティ",
+      "eventUrl": "https://developers.google.com/community/devfest"
+    },
+    {
+      "title": "DevFest 2026 @金沢工業大学",
+      "start": "2026-12-06T10:00:00.000+09:00",
+      "end": "2026-12-06T17:00:00.000+09:00",
+      "allDay": false,
+      "location": "金沢工業大学",
+      "calendarName": "公開コミュニティ",
+      "eventUrl": "https://developers.google.com/community/devfest"
+    },
+    {
+      "title": "秋葉原ロボット部 第172回勉強会",
+      "start": "2026-12-07T19:00:00.000+09:00",
+      "end": "2026-12-07T21:00:00.000+09:00",
+      "allDay": false,
+      "location": "横浜市西区みなとみらい",
+      "calendarName": "公開コミュニティ",
+      "eventUrl": "https://connpass.com/"
+    },
+    {
+      "title": "新月",
+      "start": "2026-12-09",
+      "end": "2026-12-10",
+      "allDay": true,
+      "location": "",
+      "calendarName": "公開月相",
+      "eventUrl": "https://eco.mtk.nao.ac.jp/koyomi/"
+    },
+    {
+      "title": "新月",
+      "start": "2027-01-08",
+      "end": "2027-01-09",
+      "allDay": true,
+      "location": "",
+      "calendarName": "公開月相",
+      "eventUrl": "https://eco.mtk.nao.ac.jp/koyomi/"
+    },
+    {
+      "title": "新月",
+      "start": "2027-02-07",
+      "end": "2027-02-08",
+      "allDay": true,
+      "location": "",
+      "calendarName": "公開月相",
+      "eventUrl": "https://eco.mtk.nao.ac.jp/koyomi/"
+    },
+    {
+      "title": "新月",
+      "start": "2027-03-08",
+      "end": "2027-03-09",
+      "allDay": true,
+      "location": "",
+      "calendarName": "公開月相",
+      "eventUrl": "https://eco.mtk.nao.ac.jp/koyomi/"
+    },
+    {
+      "title": "BuriKaigi 2027 Day 1",
+      "start": "2027-01-08T09:30:00.000+09:00",
+      "end": "2027-01-08T18:00:00.000+09:00",
+      "allDay": false,
+      "location": "富山国際会議場",
+      "calendarName": "公開コミュニティ",
+      "eventUrl": "https://burikaigi.dev/"
+    },
+    {
+      "title": "BuriKaigi 2027 Day 2",
+      "start": "2027-01-09T09:30:00.000+09:00",
+      "end": "2027-01-09T18:00:00.000+09:00",
+      "allDay": false,
+      "location": "富山国際会議場",
+      "calendarName": "公開コミュニティ",
+      "eventUrl": "https://burikaigi.dev/"
+    },
+    {
+      "title": "共創EXPO2027 in 東京",
+      "start": "2027-01-17T12:00:00.000+09:00",
+      "end": "2027-01-17T18:45:00.000+09:00",
+      "allDay": false,
+      "location": "Tokyo Innovation Base",
+      "calendarName": "公開コミュニティ",
+      "eventUrl": "https://tech-kawasaki.jp/expo/"
+    },
+    {
+      "title": "元日",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "allDay": true,
+      "location": "",
+      "calendarName": "日本の祝日",
+      "eventUrl": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+    },
+    {
+      "title": "成人の日",
+      "start": "2027-01-11",
+      "end": "2027-01-12",
+      "allDay": true,
+      "location": "",
+      "calendarName": "日本の祝日",
+      "eventUrl": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+    },
+    {
+      "title": "建国記念の日",
+      "start": "2027-02-11",
+      "end": "2027-02-12",
+      "allDay": true,
+      "location": "",
+      "calendarName": "日本の祝日",
+      "eventUrl": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+    },
+    {
+      "title": "天皇誕生日",
+      "start": "2027-02-23",
+      "end": "2027-02-24",
+      "allDay": true,
+      "location": "",
+      "calendarName": "日本の祝日",
+      "eventUrl": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+    }
+  ]
+}

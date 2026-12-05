@@ -1,0 +1,78 @@
+{
+  "defaultPolicy": "exclude",
+  "excludePatterns": [
+    {
+      "id": "home-and-travel",
+      "pattern": "(自宅|home|帰宅|移動|通勤|office.?only|出張移動|ホテル移動)",
+      "flags": "iu",
+      "fields": ["title", "location", "calendarName"],
+      "reason": "住所、帰宅、移動経路を公開しない"
+    },
+    {
+      "id": "medical",
+      "pattern": "(病院|診察|歯科|通院|検査入院|クリニック|medical|hospital)",
+      "flags": "iu",
+      "fields": ["title", "calendarName"],
+      "reason": "医療予定を公開しない"
+    },
+    {
+      "id": "lodging",
+      "pattern": "(ホテル|旅館|宿泊|check.?in|hotel stay|滞在)",
+      "flags": "iu",
+      "fields": ["title", "location"],
+      "reason": "宿泊先を公開しない"
+    },
+    {
+      "id": "private-business",
+      "pattern": "(社内|内部|機密|非公開|private|internal|1on1|one.?on.?one|採用面談|顧客定例|案件)",
+      "flags": "iu",
+      "fields": ["title", "calendarName"],
+      "reason": "非公開の業務予定を公開しない"
+    },
+    {
+      "id": "home-address",
+      "pattern": "(丁目|番地|〒[0-9０-９]|自宅住所)",
+      "flags": "u",
+      "fields": ["location"],
+      "reason": "住所表現を公開しない"
+    }
+  ],
+  "publicCalendarPatterns": [
+    {
+      "id": "named-public-calendar",
+      "pattern": "(public|公開|community|イベント|event|conference|holiday|祝日|moon|月相)",
+      "flags": "iu",
+      "reason": "公開用途として明示されたカレンダー"
+    }
+  ],
+  "publicTitlePatterns": [
+    {
+      "id": "named-public-events",
+      "pattern": "(PyCon|Frontend Conference|フロントエンド.*カンファレンス|BuriKaigi|\\.NETラボ|\\.NET Lab|Open Source Conference|OSC|DevFest|勉強会|エンジニア.*コミュニティ|カンファレンス|meetup|Meetup)",
+      "flags": "iu",
+      "reason": "明示的な公開コミュニティまたはカンファレンス"
+    },
+    {
+      "id": "public-holidays",
+      "pattern": "(元日|成人の日|建国記念の日|天皇誕生日|春分の日|憲法記念日|みどりの日|こどもの日|山の日|敬老の日|秋分の日|スポーツの日|文化の日|勤労感謝の日|振替休日)",
+      "flags": "u",
+      "reason": "日本の公開休日カレンダー"
+    },
+    {
+      "id": "moon-phases",
+      "pattern": "(新月|満月|上弦の月|下弦の月)",
+      "flags": "u",
+      "reason": "公開月相カレンダー"
+    }
+  ],
+  "reclassifications": [
+    {
+      "id": "documented-overrides-go-here",
+      "pattern": "(?!)",
+      "flags": "u",
+      "field": "title",
+      "action": "exclude",
+      "reason": "レビュー可能な個別再分類用のテンプレート"
+    }
+  ]
+}
