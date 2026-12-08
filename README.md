@@ -89,7 +89,7 @@ npx --yes serve docs
 
 ## GitHub Pages
 
-`.github/workflows/pages.yml` が `docs/` を Pages artifact として配信します。Settings → Pages の Source が **GitHub Actions** になっていることを確認してください。`master` の `docs/**` 変更または手動実行で更新されます。
+`.github/workflows/pages.yml` が `docs/` を Pages artifact として配信します。Settings → Pages の Source が **GitHub Actions** になっていることを確認してください。`master` の `docs/**` 変更、公開カレンダー同期の正常完了、または手動実行で更新されます。
 
 ## Copilot Canvas プレビュー
 
