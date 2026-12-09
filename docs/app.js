@@ -187,7 +187,11 @@ function renderList(events) {
     const date = new Date(`${key}T00:00:00+09:00`);
     return `
       <section class="list-date-group">
-        <div class="list-date">${weekdayFormatter.format(date)}<strong>${new Date(date.getTime() + 9 * 60 * 60 * 1000).getUTCDate()}</strong></div>
+        <div class="list-date">
+          <span>${monthFormatter.format(date)}</span>
+          ${weekdayFormatter.format(date)}
+          <strong>${new Date(date.getTime() + 9 * 60 * 60 * 1000).getUTCDate()}</strong>
+        </div>
         <div>${group.map(eventCard).join("")}</div>
       </section>`;
   }).join("")}</div>`;
@@ -202,7 +206,7 @@ function availableMonths(events) {
   return [...unique.values()].sort((a, b) => a - b);
 }
 
-function renderMonth(events) {
+function selectedMonth(events) {
   const months = availableMonths(events);
   state.month = Math.min(state.month, months.length - 1);
   const displayMonth = months[state.month];
@@ -210,6 +214,11 @@ function renderMonth(events) {
     const start = parseDate(event.start);
     return monthStart(start).getTime() === displayMonth.getTime();
   });
+  return { displayMonth, monthEvents, months };
+}
+
+function renderMonth(events) {
+  const { displayMonth, monthEvents, months } = selectedMonth(events);
   const shiftedMonth = new Date(displayMonth.getTime() + 9 * 60 * 60 * 1000);
   const firstDay = new Date(Date.UTC(shiftedMonth.getUTCFullYear(), shiftedMonth.getUTCMonth(), 1));
   const calendarStart = new Date(firstDay.getTime() - firstDay.getUTCDay() * 86400000);
@@ -246,12 +255,16 @@ function renderMonth(events) {
         ${["日", "月", "火", "水", "木", "金", "土"].map((day) => `<div class="weekday">${day}</div>`).join("")}
         ${cells.join("")}
       </div>
+      <div class="mobile-month-agenda">
+        ${renderList(monthEvents)}
+      </div>
     </section>`;
 }
 
 function render() {
   const events = filteredEvents();
-  elements.eventStatus.textContent = `${events.length}件を表示 · ${state.deduplicate ? "重複を統合" : "すべての登録を表示"}`;
+  const displayedEvents = state.layout === "month" ? selectedMonth(events).monthEvents : events;
+  elements.eventStatus.textContent = `${displayedEvents.length}件を表示 · ${state.deduplicate ? "重複を統合" : "すべての登録を表示"}`;
   elements.calendarView.innerHTML = state.layout === "list" ? renderList(events) : renderMonth(events);
   elements.calendarView.querySelectorAll("[data-month-step]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -307,7 +320,9 @@ async function loadEvents() {
 
 document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => {
   state.view = button.dataset.view;
-  state.month = 0;
+  state.month = state.view === "archive"
+    ? availableMonths(filteredEvents()).length - 1
+    : 0;
   syncControls();
   render();
 }));
