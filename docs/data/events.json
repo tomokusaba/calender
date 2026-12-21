@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-20T15:20:26.156Z",
+  "generatedAt": "2026-12-21T15:19:03.406Z",
   "window": {
-    "start": "2026-12-21",
-    "end": "2027-03-21"
+    "start": "2026-12-22",
+    "end": "2027-03-22"
   },
   "events": [
     {
@@ -1494,6 +1494,15 @@
       "title": "HND-SEA",
       "start": "2027-03-14T21:15:00.000+09:00",
       "end": "2027-03-15T06:15:00.000+09:00",
+      "allDay": false,
+      "location": "",
+      "calendarName": "くさば",
+      "eventUrl": ""
+    },
+    {
+      "title": "SEA-HND",
+      "start": "2027-03-21T08:45:00.000+09:00",
+      "end": "2027-03-21T19:15:00.000+09:00",
       "allDay": false,
       "location": "",
       "calendarName": "くさば",
